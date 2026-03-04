@@ -1,0 +1,354 @@
+/**
+ * SSP Mail Catcher & Viewer — inbox panel styles.
+ *
+ * Targets the WordPress admin bar item (badge) and the slide-in inbox panel.
+ * Uses CSS custom properties with fallbacks for older WP installs.
+ */
+
+/* ============================================================
+   Admin bar item
+   ============================================================ */
+
+#wp-admin-bar-wmc-inbox > .ab-item {
+	cursor: pointer;
+}
+
+#wp-admin-bar-wmc-inbox .ab-icon:before {
+	/* Adjust vertical alignment of the dashicons email icon */
+	top: 2px;
+}
+
+.wmc-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #d63638;
+	color: #fff;
+	border-radius: 10px;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 4px;
+	margin-left: 4px;
+	vertical-align: middle;
+	position: relative;
+	top: -1px;
+}
+
+/* ============================================================
+   Semi-transparent overlay
+   ============================================================ */
+
+.wmc-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.35);
+	z-index: 99998;
+}
+
+.wmc-overlay--open {
+	display: block;
+}
+
+/* ============================================================
+   Panel container
+   ============================================================ */
+
+.wmc-panel {
+	display: none;
+	position: fixed;
+
+	/* Sit just below the admin bar (32px default; WP 5.9+ exposes a custom prop). */
+	top: 32px;
+	top: var(--wp-admin--admin-bar--height, 32px);
+	right: 0;
+	bottom: 0;
+
+	width: 400px;
+	max-width: 100vw;
+	height: calc(100vh - 32px);
+	height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+
+	background: #fff;
+	border-left: 1px solid #c3c4c7;
+	box-shadow: -4px 0 20px rgba(0, 0, 0, 0.18);
+	z-index: 99999;
+	flex-direction: column;
+	overflow: hidden;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.wmc-panel--open {
+	display: flex;
+}
+
+/* Prevent page scroll while panel is open */
+html.wmc-noscroll {
+	overflow: hidden;
+}
+
+/* ============================================================
+   Panel header
+   ============================================================ */
+
+.wmc-panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	background: #1d2327;
+	color: #fff;
+	flex-shrink: 0;
+}
+
+.wmc-panel-title {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.wmc-panel-close {
+	background: none;
+	border: none;
+	color: #a7aaad;
+	cursor: pointer;
+	font-size: 18px;
+	line-height: 1;
+	padding: 0;
+	margin: 0;
+	transition: color 0.15s;
+}
+
+.wmc-panel-close:hover {
+	color: #fff;
+}
+
+/* ============================================================
+   Panel body — shared
+   ============================================================ */
+
+.wmc-panel-body {
+	flex: 1;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.wmc-detail-view {
+	display: flex;
+	flex-direction: column;
+}
+
+.wmc-loading,
+.wmc-empty,
+.wmc-error {
+	padding: 24px 16px;
+	margin: 0;
+	color: #6b7a8a;
+	text-align: center;
+}
+
+.wmc-error {
+	color: #d63638;
+}
+
+/* ============================================================
+   Email list
+   ============================================================ */
+
+.wmc-email-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wmc-email-item {
+	padding: 12px 16px;
+	border-bottom: 1px solid #f0f0f1;
+	cursor: pointer;
+	transition: background 0.1s;
+}
+
+.wmc-email-item:hover {
+	background: #f6f7f7;
+}
+
+.wmc-email-item:last-child {
+	border-bottom: none;
+}
+
+.wmc-email-item.wmc-unread .wmc-item-subject {
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.wmc-email-item.wmc-unread {
+	border-left: 3px solid #2271b1;
+	padding-left: 13px;
+}
+
+.wmc-item-subject {
+	font-size: 13px;
+	color: #3c434a;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-bottom: 4px;
+}
+
+.wmc-item-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	font-size: 11px;
+	color: #8c8f94;
+}
+
+.wmc-item-to {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 70%;
+}
+
+.wmc-item-time {
+	flex-shrink: 0;
+	margin-left: 8px;
+}
+
+/* ============================================================
+   List footer (Clear All)
+   ============================================================ */
+
+.wmc-list-footer {
+	padding: 12px 16px;
+	border-top: 1px solid #f0f0f1;
+	background: #fafafa;
+}
+
+/* ============================================================
+   Detail view — toolbar
+   ============================================================ */
+
+.wmc-detail-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	background: #fafafa;
+	flex-shrink: 0;
+}
+
+/* ============================================================
+   Shared button style
+   ============================================================ */
+
+.wmc-btn {
+	display: inline-flex;
+	align-items: center;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	color: #2c3338;
+	cursor: pointer;
+	font-size: 12px;
+	font-family: inherit;
+	line-height: 1;
+	padding: 6px 10px;
+	transition: background 0.1s, border-color 0.1s;
+}
+
+.wmc-btn:hover {
+	background: #f0f0f1;
+	border-color: #8c8f94;
+}
+
+.wmc-btn-delete {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.wmc-btn-delete:hover {
+	background: #fcebea;
+}
+
+/* ============================================================
+   Detail view — meta (subject, to, time)
+   ============================================================ */
+
+.wmc-detail-meta {
+	padding: 14px 16px;
+	border-bottom: 1px solid #f0f0f1;
+	background: #f6f7f7;
+	flex-shrink: 0;
+}
+
+.wmc-detail-meta p {
+	margin: 0 0 4px;
+	font-size: 12px;
+}
+
+.wmc-detail-meta p:last-child {
+	margin-bottom: 0;
+}
+
+.wmc-detail-subject {
+	font-size: 14px !important;
+	font-weight: 600;
+	color: #1d2327;
+	word-break: break-word;
+}
+
+.wmc-detail-to {
+	color: #3c434a;
+}
+
+.wmc-detail-time {
+	color: #8c8f94;
+}
+
+/* ============================================================
+   Detail view — email body iframe
+   ============================================================ */
+
+.wmc-detail-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.wmc-email-frame {
+	flex: 1;
+	width: 100%;
+	border: none;
+	background: #fff;
+	min-height: 200px;
+}
+
+/* ============================================================
+   Responsive — narrow screens
+   ============================================================ */
+
+@media screen and (max-width: 480px) {
+	.wmc-panel {
+		width: 100vw;
+	}
+}
+
+/* ============================================================
+   WordPress mobile admin bar (≤ 600px hides admin bar by default,
+   but if shown it's taller — 46px).
+   ============================================================ */
+
+@media screen and (max-width: 782px) {
+	.wmc-panel {
+		top: 46px;
+		height: calc(100vh - 46px);
+	}
+}

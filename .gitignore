@@ -1,0 +1,16 @@
+# PhpStorm / JetBrains IDE
+.idea/
+
+# Composer
+vendor/
+composer.lock
+
+# Node / npm
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# WordPress
+*.log
